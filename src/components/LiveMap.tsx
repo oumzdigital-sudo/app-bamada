@@ -35,6 +35,7 @@ import { createPortal } from 'react-dom';
 import { haversineKm } from '../data/locations';
 import type { AppMode, GpsPosition, LatLngPoint, UserProfile } from '../types';
 import { logButtonAction } from '../utils/alerts';
+import { FreeMap } from './FreeMap';
 
 export interface LiveMapProps {
   appMode: AppMode;
@@ -1262,17 +1263,7 @@ function MapViewportInner({
 
 export function LiveMap(props: LiveMapProps) {
   if (!GOOGLE_MAPS_API_KEY) {
-    return (
-      <div className="flex h-full w-full flex-col items-center justify-center bg-neutral-100 px-6 text-center text-neutral-800">
-        <MapPin className="h-10 w-10 text-[#00A651]" />
-        <p className="mt-3 text-base font-extrabold">
-          Google Maps Platform requiere una clave API configurada
-        </p>
-        <p className="mt-1 text-xs text-neutral-600">
-          Configura VITE_GOOGLE_MAPS_API_KEY para mostrar el mapa interactivo.
-        </p>
-      </div>
-    );
+    return <FreeMap {...props} />;
   }
 
   return (
