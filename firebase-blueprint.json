@@ -1,0 +1,517 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public non-PII mobility profile with immutable role ('passenger' or 'driver').",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["passenger", "driver"] },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "firstName": { "type": "string", "maxLength": 40 },
+        "lastName": { "type": "string", "maxLength": 50 },
+        "photoUrl": { "type": "string", "maxLength": 90000 },
+        "vehicleType": { "type": "string", "enum": ["moto", "taxi", "confort"] },
+        "vehicleBrand": { "type": "string", "maxLength": 40 },
+        "vehicleModel": { "type": "string", "maxLength": 60 },
+        "vehicleColor": { "type": "string", "maxLength": 30 },
+        "vehicleYear": { "type": "string", "maxLength": 8 },
+        "vehiclePlate": { "type": "string", "maxLength": 24 },
+        "vehiclePhotoUrl": { "type": "string", "maxLength": 90000 },
+        "company": { "type": "string", "maxLength": 60 },
+        "driverVerified": { "type": "boolean" },
+        "experienceYears": { "type": "number" },
+        "isOnline": { "type": "boolean" },
+        "rating": { "type": "number" },
+        "completedRides": { "type": "number" },
+        "defaultPayment": {
+          "type": "string",
+          "enum": ["especes", "orange_money", "moov_money", "wave", "bizum", "carte", "paypal"]
+        },
+        "lastLat": { "type": "number" },
+        "lastLng": { "type": "number" },
+        "island": {
+          "type": "string",
+          "enum": ["Tenerife", "Gran Canaria", "Lanzarote", "Fuerteventura", "La Palma", "La Gomera", "El Hierro"]
+        },
+        "municipality": { "type": "string", "maxLength": 60 },
+        "availabilityStatus": {
+          "type": "string",
+          "enum": ["libre", "ocupado", "offline"]
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "role",
+        "displayName",
+        "firstName",
+        "lastName",
+        "photoUrl",
+        "vehicleType",
+        "vehicleBrand",
+        "vehicleModel",
+        "vehicleColor",
+        "vehicleYear",
+        "vehiclePlate",
+        "vehiclePhotoUrl",
+        "company",
+        "driverVerified",
+        "experienceYears",
+        "isOnline",
+        "rating",
+        "completedRides",
+        "defaultPayment",
+        "lastLat",
+        "lastLng",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Strictly isolated PII document storing email, phone, optional IBAN, and salted password hash.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 24 },
+        "countryCode": { "type": "string", "enum": ["+223", "+229", "+34"] },
+        "paymentPhone": { "type": "string", "maxLength": 24 },
+        "passwordHash": { "type": "string", "maxLength": 128 },
+        "iban": { "type": "string", "maxLength": 34 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "phone", "countryCode", "paymentPhone", "passwordHash", "createdAt", "updatedAt"]
+    },
+    "DriverDocuments": {
+      "title": "DriverDocuments",
+      "description": "Strictly owner/admin-only private verification documents for drivers (license & DNI/CNI).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "company": { "type": "string", "maxLength": 60 },
+        "licenseNumber": { "type": "string", "maxLength": 40 },
+        "dniFrontPhoto": { "type": "string", "maxLength": 90000 },
+        "dniBackPhoto": { "type": "string", "maxLength": 90000 },
+        "licensePhoto": { "type": "string", "maxLength": 90000 },
+        "verificationStatus": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "company",
+        "licenseNumber",
+        "dniFrontPhoto",
+        "dniBackPhoto",
+        "licensePhoto",
+        "verificationStatus",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Ride": {
+      "title": "Ride",
+      "description": "Real-time ride request synchronized between passenger and driver devices.",
+      "type": "object",
+      "properties": {
+        "mode": { "type": "string", "enum": ["espana", "bamako"] },
+        "currency": { "type": "string", "enum": ["EUR", "FCFA"] },
+        "passengerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "passengerName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "pickupLabel": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "pickupLat": { "type": "number" },
+        "pickupLng": { "type": "number" },
+        "dropoffLabel": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "dropoffLat": { "type": "number" },
+        "dropoffLng": { "type": "number" },
+        "city": { "type": "string", "enum": ["bamako", "las_palmas", "gps"] },
+        "island": {
+          "type": "string",
+          "enum": ["Tenerife", "Gran Canaria", "Lanzarote", "Fuerteventura", "La Palma", "La Gomera", "El Hierro"]
+        },
+        "municipality": { "type": "string", "maxLength": 60 },
+        "vehicleType": { "type": "string", "enum": ["moto", "taxi", "confort"] },
+        "distanceKm": { "type": "number" },
+        "durationMin": { "type": "number" },
+        "priceFcfa": { "type": "number" },
+        "estimatedPrice": { "type": "number" },
+        "finalPrice": { "type": "number" },
+        "commissionAmount": { "type": "number" },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["especes", "orange_money", "moov_money", "wave", "bizum", "carte", "paypal"]
+        },
+        "paymentStatus": { "type": "string", "enum": ["pending", "pago_en_attente", "paid"] },
+        "paymentRef": { "type": "string", "maxLength": 60 },
+        "status": {
+          "type": "string",
+          "enum": ["searching", "accepted", "arriving", "in_progress", "completed", "cancelled"]
+        },
+        "shareToken": { "type": "string", "maxLength": 24 },
+        "shareEnabled": { "type": "boolean" },
+        "driverId": { "type": "string", "maxLength": 128 },
+        "driverName": { "type": "string", "maxLength": 80 },
+        "driverPhone": { "type": "string", "maxLength": 24 },
+        "driverPaymentPhone": { "type": "string", "maxLength": 24 },
+        "driverPhoto": { "type": "string", "maxLength": 90000 },
+        "driverPlate": { "type": "string", "maxLength": 24 },
+        "driverModel": { "type": "string", "maxLength": 60 },
+        "driverColor": { "type": "string", "maxLength": 30 },
+        "driverVehiclePhoto": { "type": "string", "maxLength": 90000 },
+        "driverCompany": { "type": "string", "maxLength": 60 },
+        "driverExperienceYears": { "type": "number" },
+        "driverCompletedRides": { "type": "number" },
+        "driverVerified": { "type": "boolean" },
+        "driverRating": { "type": "number" },
+        "driverLat": { "type": "number" },
+        "driverLng": { "type": "number" },
+        "sosTriggered": { "type": "boolean" },
+        "driverStartRequested": { "type": "boolean" },
+        "passengerStartConfirmed": { "type": "boolean" },
+        "driverFinishRequested": { "type": "boolean" },
+        "passengerFinishConfirmed": { "type": "boolean" },
+        "reviewRating": { "type": "number" },
+        "reviewComment": { "type": "string", "maxLength": 400 },
+        "reviewedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "passengerId",
+        "passengerName",
+        "pickupLabel",
+        "pickupLat",
+        "pickupLng",
+        "dropoffLabel",
+        "dropoffLat",
+        "dropoffLng",
+        "vehicleType",
+        "distanceKm",
+        "durationMin",
+        "priceFcfa",
+        "paymentMethod",
+        "paymentStatus",
+        "paymentRef",
+        "status",
+        "driverId",
+        "driverName",
+        "driverPhone",
+        "driverPhoto",
+        "driverPlate",
+        "driverModel",
+        "driverRating",
+        "driverLat",
+        "driverLng",
+        "sosTriggered",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "RideMessage": {
+      "title": "RideMessage",
+      "description": "In-ride chat message with real-time read status.",
+      "type": "object",
+      "properties": {
+        "rideId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "text": { "type": "string", "minLength": 1, "maxLength": 280 },
+        "isRead": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["rideId", "senderId", "senderName", "text", "isRead", "createdAt"]
+    },
+    "PublicTrack": {
+      "title": "PublicTrack",
+      "description": "Unlisted share-token tracking projection readable only via exact shareToken URL.",
+      "type": "object",
+      "properties": {
+        "shareToken": { "type": "string", "minLength": 4, "maxLength": 24, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "rideId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "passengerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "driverId": { "type": "string", "maxLength": 128 },
+        "mode": { "type": "string", "enum": ["espana", "bamako"] },
+        "currency": { "type": "string", "enum": ["EUR", "FCFA"] },
+        "pickupLabel": { "type": "string", "maxLength": 120 },
+        "pickupLat": { "type": "number" },
+        "pickupLng": { "type": "number" },
+        "dropoffLabel": { "type": "string", "maxLength": 120 },
+        "dropoffLat": { "type": "number" },
+        "dropoffLng": { "type": "number" },
+        "vehicleType": { "type": "string", "enum": ["moto", "taxi", "confort"] },
+        "priceFcfa": { "type": "number" },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["especes", "orange_money", "moov_money", "wave", "bizum", "carte", "paypal"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["searching", "accepted", "arriving", "in_progress", "completed", "cancelled"]
+        },
+        "shareEnabled": { "type": "boolean" },
+        "driverName": { "type": "string", "maxLength": 80 },
+        "driverPhoto": { "type": "string", "maxLength": 90000 },
+        "driverRating": { "type": "number" },
+        "driverPlate": { "type": "string", "maxLength": 24 },
+        "driverModel": { "type": "string", "maxLength": 60 },
+        "driverColor": { "type": "string", "maxLength": 30 },
+        "driverVehiclePhoto": { "type": "string", "maxLength": 90000 },
+        "driverLat": { "type": "number" },
+        "driverLng": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "shareToken",
+        "rideId",
+        "passengerId",
+        "driverId",
+        "mode",
+        "currency",
+        "pickupLabel",
+        "pickupLat",
+        "pickupLng",
+        "dropoffLabel",
+        "dropoffLat",
+        "dropoffLng",
+        "vehicleType",
+        "priceFcfa",
+        "paymentMethod",
+        "status",
+        "shareEnabled",
+        "driverName",
+        "driverPhoto",
+        "driverRating",
+        "driverPlate",
+        "driverModel",
+        "driverColor",
+        "driverVehiclePhoto",
+        "driverLat",
+        "driverLng",
+        "updatedAt"
+      ]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Read-only allowlist document for platform administrators.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "createdAt"]
+    },
+    "Payment": {
+      "title": "Payment",
+      "description": "Payment tracking record for Orange Money (PayDunya) and manual cash rides.",
+      "type": "object",
+      "properties": {
+        "rideId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "passengerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "driverId": { "type": "string", "maxLength": 128 },
+        "amount": { "type": "number" },
+        "currency": { "type": "string", "enum": ["EUR", "FCFA"] },
+        "method": {
+          "type": "string",
+          "enum": ["especes", "orange_money", "moov_money", "wave", "bizum", "carte", "paypal"]
+        },
+        "status": { "type": "string", "enum": ["en_attente", "payé", "échoué"] },
+        "externalRef": { "type": "string", "maxLength": 128 },
+        "checkoutUrl": { "type": "string", "maxLength": 500 },
+        "provider": { "type": "string", "enum": ["paydunya", "manual"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "rideId",
+        "passengerId",
+        "driverId",
+        "amount",
+        "currency",
+        "method",
+        "status",
+        "externalRef",
+        "checkoutUrl",
+        "provider",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "FavoriteDriver": {
+      "title": "FavoriteDriver",
+      "description": "Owner-only bookmark of a past driver for quick re-contact and next trips.",
+      "type": "object",
+      "properties": {
+        "driverId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "driverName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "driverPhoto": { "type": "string", "maxLength": 90000 },
+        "driverPlate": { "type": "string", "maxLength": 24 },
+        "driverModel": { "type": "string", "maxLength": 60 },
+        "driverColor": { "type": "string", "maxLength": 30 },
+        "driverRating": { "type": "number" },
+        "driverPhone": { "type": "string", "maxLength": 24 },
+        "lastRideId": { "type": "string", "maxLength": 128 },
+        "tripsCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "driverId",
+        "driverName",
+        "driverPhoto",
+        "driverPlate",
+        "driverModel",
+        "driverColor",
+        "driverRating",
+        "driverPhone",
+        "lastRideId",
+        "tripsCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DirectThread": {
+      "title": "DirectThread",
+      "description": "Persistent passenger-driver conversation thread to coordinate future trips.",
+      "type": "object",
+      "properties": {
+        "threadId": { "type": "string", "minLength": 3, "maxLength": 260, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "passengerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "driverId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "passengerName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "driverName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "driverPhoto": { "type": "string", "maxLength": 90000 },
+        "driverPlate": { "type": "string", "maxLength": 24 },
+        "lastMessageText": { "type": "string", "maxLength": 280 },
+        "lastMessageSenderId": { "type": "string", "maxLength": 128 },
+        "lastMessageAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "threadId",
+        "passengerId",
+        "driverId",
+        "passengerName",
+        "driverName",
+        "driverPhoto",
+        "driverPlate",
+        "lastMessageText",
+        "lastMessageSenderId",
+        "lastMessageAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DirectMessage": {
+      "title": "DirectMessage",
+      "description": "Direct message between a passenger and a past/favorite driver.",
+      "type": "object",
+      "properties": {
+        "threadId": { "type": "string", "minLength": 3, "maxLength": 260, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "text": { "type": "string", "minLength": 1, "maxLength": 280 },
+        "isRead": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["threadId", "senderId", "senderName", "text", "isRead", "createdAt"]
+    },
+    "DriverState": {
+      "title": "DriverState",
+      "description": "Real-time driver presence, vehicle summary, and GPS coordinates.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "photoUrl": { "type": "string", "maxLength": 90000 },
+        "vehicleType": { "type": "string", "enum": ["moto", "taxi", "confort"] },
+        "vehicleModel": { "type": "string", "maxLength": 60 },
+        "vehicleColor": { "type": "string", "maxLength": 30 },
+        "vehiclePlate": { "type": "string", "maxLength": 24 },
+        "vehiclePhotoUrl": { "type": "string", "maxLength": 90000 },
+        "driverVerified": { "type": "boolean" },
+        "isOnline": { "type": "boolean" },
+        "availabilityStatus": { "type": "string", "enum": ["libre", "ocupado", "offline"] },
+        "rating": { "type": "number" },
+        "completedRides": { "type": "number" },
+        "lastLat": { "type": "number" },
+        "lastLng": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "photoUrl",
+        "vehicleType",
+        "vehicleModel",
+        "vehicleColor",
+        "vehiclePlate",
+        "vehiclePhotoUrl",
+        "driverVerified",
+        "isOnline",
+        "availabilityStatus",
+        "rating",
+        "completedRides",
+        "lastLat",
+        "lastLng",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Public mobility profiles with immutable role and driver safety summary."
+    },
+    "/users/{userId}/private/info": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Owner-only PII document containing email, phone, and hashed password."
+    },
+    "/users/{userId}/private/driver_docs": {
+      "schema": { "$ref": "#/entities/DriverDocuments" },
+      "description": "Owner/admin-only private driver license and DNI/CNI verification records."
+    },
+    "/rides/{rideId}": {
+      "schema": { "$ref": "#/entities/Ride" },
+      "description": "Real-time ride dispatch records and lifecycle state."
+    },
+    "/rides/{rideId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/RideMessage" },
+      "description": "Chat messages between the passenger and assigned driver of a ride."
+    },
+    "/tracks/{shareToken}": {
+      "schema": { "$ref": "#/entities/PublicTrack" },
+      "description": "Unlisted live share tracking projection keyed by random shareToken."
+    },
+    "/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/Payment" },
+      "description": "Payment tracking documents linked to rides (PayDunya webhook confirms status)."
+    },
+    "/users/{userId}/favoriteDrivers/{driverId}": {
+      "schema": { "$ref": "#/entities/FavoriteDriver" },
+      "description": "Owner-only list of favorite past drivers."
+    },
+    "/directThreads/{threadId}": {
+      "schema": { "$ref": "#/entities/DirectThread" },
+      "description": "Direct conversation thread metadata between a passenger and a driver."
+    },
+    "/directThreads/{threadId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/DirectMessage" },
+      "description": "Messages exchanged between a passenger and a past/favorite driver."
+    },
+    "/drivers/{driverId}": {
+      "schema": { "$ref": "#/entities/DriverState" },
+      "description": "Real-time driver availability and live GPS location records."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Administrator registry (not writable from client SDKs)."
+    }
+  }
+}
