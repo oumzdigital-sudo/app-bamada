@@ -33,8 +33,8 @@ export function FreeMap(props: LiveMapProps) {
       [p.modeCenter.lat, p.modeCenter.lng],
       p.modeCenter.zoom || 13,
     );
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '&copy; OpenStreetMap',
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+      attribution: 'Esri, HERE, Garmin, OpenStreetMap',
       maxZoom: 19,
     }).addTo(m);
     layer.current = L.layerGroup().addTo(m);

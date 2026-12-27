@@ -19,7 +19,7 @@ export function LocationPermissionGate({
   const fr = appMode !== 'espana';
   const denied = permission === 'denied';
   return (
-    <div className="absolute inset-x-3 bottom-24 z-[950] rounded-3xl bg-neutral-950 p-4 text-white shadow-2xl ring-1 ring-white/15">
+    <div className="absolute inset-x-0 bottom-0 z-[950] rounded-t-[28px] bg-neutral-950 px-5 pb-8 pt-6 text-white shadow-2xl">
       <button
         type="button"
         aria-label={fr ? 'Fermer' : 'Cerrar'}
