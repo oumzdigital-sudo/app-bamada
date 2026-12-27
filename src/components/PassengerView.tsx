@@ -1164,15 +1164,15 @@ export function PassengerView({
             <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-neutral-200" />
 
             <div className="flex flex-col items-center text-center">
-              <div className="relative flex h-20 w-20 items-center justify-center">
-                <span className="absolute inset-0 rounded-full border-4 border-emerald-100" />
+              <div className="relative flex h-24 w-24 items-center justify-center" aria-hidden="true">
+                <span className="absolute inset-0 animate-ping rounded-full bg-emerald-200/50" />
+                <span className="absolute inset-3 rounded-full border-2 border-emerald-200" />
                 <span className="absolute inset-0 animate-spin rounded-full border-4 border-transparent border-t-[#00A651]" />
-                <img
-                  src={getVehicleOption(activeRide.vehicleType, mode).image}
-                  alt={getVehicleOption(activeRide.vehicleType, mode).label}
-                  referrerPolicy="no-referrer"
-                  className="h-11 w-11 object-contain"
-                />
+                <span className="relative flex h-14 w-14 items-center justify-center rounded-full bg-[#00A651] text-white shadow-lg">
+                  {activeRide.vehicleType === 'moto' ? <Bike className="h-7 w-7" /> : <Car className="h-7 w-7" />}
+                </span>
+                <span className="absolute right-1 top-2 h-2.5 w-2.5 animate-pulse rounded-full bg-[#00A651] ring-2 ring-white" />
+                <span className="absolute bottom-2 left-1 h-2 w-2 animate-pulse rounded-full bg-emerald-400 ring-2 ring-white" />
               </div>
 
               <h2 className="mt-4 text-balance text-2xl font-extrabold text-neutral-950">
