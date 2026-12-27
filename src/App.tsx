@@ -56,6 +56,7 @@ import { LegalDocumentModal, type LegalDocTab } from './components/LegalDocument
 import { MessagesView } from './components/MessagesView';
 import { PassengerView } from './components/PassengerView';
 import { OfflineIndicator } from './components/PWAInstallButton';
+import { LocationPermissionGate } from './components/LocationPermissionGate';
 import { ProfileView, type ProfileSection } from './components/ProfileView';
 import { PublicTrackView } from './components/PublicTrackView';
 import { TripsView } from './components/TripsView';
@@ -665,7 +666,7 @@ function BamakoRideShell() {
   );
   const { t } = config;
 
-  const { position: gps, status: gpsStatus, refreshPosition } =
+  const { position: gps, status: gpsStatus, refreshPosition, permission: gpsPermission } =
     useGeolocation(appMode);
   const [storedSession, setStoredSession] = useState<StoredSessionUser | null>(
     () => getStoredSessionUser()
@@ -3751,6 +3752,7 @@ function BamakoRideShell() {
           </div>
         )}
         <OfflineIndicator label={t.offlineBanner} />
+        <LocationPermissionGate appMode={appMode} status={gpsStatus} permission={gpsPermission} onRequest={refreshPosition} />
 
         {backendError && (
           <div className="pt-safe absolute inset-x-3 top-2 z-[960] flex items-center justify-between gap-2 rounded-2xl bg-red-600 px-3.5 py-2.5 text-white shadow-2xl ring-2 ring-white/30">
