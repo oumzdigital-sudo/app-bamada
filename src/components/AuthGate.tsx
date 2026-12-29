@@ -530,7 +530,7 @@ export function AuthGate({
             <div className="grid grid-cols-2 gap-1 rounded-full border border-white/10 bg-white/[0.04] p-1">
               <button
                 type="button"
-                onClick={() => { setChosenPath('new'); switchAuthMode('signup'); }}
+                onClick={() => { setChosenPath('new'); switchAuthMode('signup'); setScreen('auth'); }}
                 className={`h-10 rounded-full text-xs font-extrabold transition-all ${
                   isSignupTab
                     ? 'bg-[#18B84A] text-white shadow-md shadow-[#18B84A]/30'
@@ -546,6 +546,7 @@ export function AuthGate({
                   void unlockAudio();
                   setChosenPath('old');
                   switchAuthMode('signin');
+                  setScreen('auth');
                 }}
                 className={`h-10 rounded-full text-xs font-extrabold transition-all ${
                   chosenPath === 'old'
@@ -745,7 +746,7 @@ export function AuthGate({
         </div>
 
         {/* Connexion / Inscription Switcher */}
-        {authMode !== 'forgot' && (
+        {false && (
           <div className="mt-4 grid grid-cols-2 gap-1.5 rounded-2xl border border-white/10 bg-white/[0.05] p-1">
             <button
               type="button"
