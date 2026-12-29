@@ -173,7 +173,7 @@ export function AuthGate({
   const [legalTab, setLegalTab] = useState<LegalDocTab | null>(null);
   const [authMode, setAuthMode] = useState<'signin' | 'signup' | 'forgot'>('signup');
   const [chosenPath, setChosenPath] = useState<'new' | 'old' | null>(null);
-  const [selectedRole, setSelectedRole] = useState<UserMode>('passenger');
+  const [selectedRole, setSelectedRole] = useState<UserMode | null>(null);
   const [loadingTarget, setLoadingTarget] = useState<
     | 'passenger'
     | 'driver'
@@ -237,7 +237,7 @@ export function AuthGate({
     onClearMessages?.();
   };
 
-  const handleRoleClick = async (role: UserMode) => {
+  const handleRoleClick = async (role: UserMode | null) => { if (!role) return;
     logButtonAction(`Seleccionar rol: ${role}`);
     void unlockAudio();
     setLocalError(null);
@@ -323,7 +323,7 @@ export function AuthGate({
         countryCode,
         email: emailRes.normalized,
         password,
-        role: selectedRole,
+        role: selectedRole ?? 'passenger',
       });
     } finally {
       setLoadingTarget(null);
@@ -884,8 +884,9 @@ export function AuthGate({
           </div>
         )}
 
+        {authMode !== 'forgot' && !selectedRole && (<p className="mt-4 text-center text-sm font-bold text-neutral-200">{isFr ? 'Tu es passager ou chauffeur ?' : '¿Eres pasajero o conductor?'}</p>)}
         {/* Email / Password Forms */}
-        {authMode === 'forgot' ? (
+        {authMode !== 'forgot' && !selectedRole ? null : authMode === 'forgot' ? (
           <div className="mt-4 space-y-3 rounded-[28px] border border-white/12 bg-black/45 p-4 shadow-2xl backdrop-blur-xl">
             <p className="text-sm font-bold text-neutral-200">{recoveryMethod === 'email' ? (isFr ? 'Récupérer avec ton e-mail' : 'Recuperar con tu correo') : (isFr ? 'Vérifier avec ton numéro' : 'Verificar con tu número')}</p>
             {recoveryMethod === 'email' ? (
