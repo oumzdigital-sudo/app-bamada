@@ -172,6 +172,7 @@ export function AuthGate({
   const [verifiedSmsPhone, setVerifiedSmsPhone] = useState<string | null>(null);
   const [legalTab, setLegalTab] = useState<LegalDocTab | null>(null);
   const [authMode, setAuthMode] = useState<'signin' | 'signup' | 'forgot'>('signup');
+  const [chosenPath, setChosenPath] = useState<'new' | 'old' | null>(null);
   const [selectedRole, setSelectedRole] = useState<UserMode>('passenger');
   const [loadingTarget, setLoadingTarget] = useState<
     | 'passenger'
@@ -466,7 +467,7 @@ export function AuthGate({
 
   // SCREEN 1: Welcome / Inicio Hero (Bamako • Mali emerald & obsidian identity)
   if (screen === 'welcome') {
-    const isSignupTab = authMode !== 'signin';
+    const isSignupTab = chosenPath === 'new';
     return (
       <div
         className="relative flex h-full w-full flex-col justify-between overflow-y-auto bg-[#030A05] text-white"
@@ -529,7 +530,7 @@ export function AuthGate({
             <div className="grid grid-cols-2 gap-1 rounded-full border border-white/10 bg-white/[0.04] p-1">
               <button
                 type="button"
-                onClick={() => switchAuthMode('signup')}
+                onClick={() => { setChosenPath('new'); switchAuthMode('signup'); setScreen('auth'); }}
                 className={`h-10 rounded-full text-xs font-extrabold transition-all ${
                   isSignupTab
                     ? 'bg-[#18B84A] text-white shadow-md shadow-[#18B84A]/30'
@@ -543,11 +544,11 @@ export function AuthGate({
                 onClick={() => {
                   logButtonAction('Bienvenida: Déjà inscrit -> Email/Password');
                   void unlockAudio();
-                  switchAuthMode('signin');
+                  setChosenPath('old'); switchAuthMode('signin');
                   setScreen('auth');
                 }}
                 className={`h-10 rounded-full text-xs font-extrabold transition-all ${
-                  !isSignupTab
+                  chosenPath === 'old'
                     ? 'bg-[#18B84A] text-white shadow-md shadow-[#18B84A]/30'
                     : 'text-neutral-300'
                 }`}
@@ -685,7 +686,7 @@ export function AuthGate({
             type="button"
             onClick={() => {
               logButtonAction('Volver a bienvenida');
-              setScreen('welcome');
+              setChosenPath(null); setScreen('welcome');
             }}
             aria-label={t.backBtn}
             className="flex h-11 w-11 items-center justify-center rounded-full border border-white/12 bg-white/[0.06] text-white backdrop-blur-sm active:scale-95"
