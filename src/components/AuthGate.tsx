@@ -172,7 +172,6 @@ export function AuthGate({
   const [verifiedSmsPhone, setVerifiedSmsPhone] = useState<string | null>(null);
   const [legalTab, setLegalTab] = useState<LegalDocTab | null>(null);
   const [authMode, setAuthMode] = useState<'signin' | 'signup' | 'forgot'>('signup');
-  const [chosenPath, setChosenPath] = useState<'new' | 'old' | null>(null);
   const [selectedRole, setSelectedRole] = useState<UserMode>('passenger');
   const [loadingTarget, setLoadingTarget] = useState<
     | 'passenger'
@@ -467,7 +466,7 @@ export function AuthGate({
 
   // SCREEN 1: Welcome / Inicio Hero (Bamako • Mali emerald & obsidian identity)
   if (screen === 'welcome') {
-    const isSignupTab = chosenPath === 'new';
+    const isSignupTab = authMode !== 'signin';
     return (
       <div
         className="relative flex h-full w-full flex-col justify-between overflow-y-auto bg-[#030A05] text-white"
@@ -530,7 +529,7 @@ export function AuthGate({
             <div className="grid grid-cols-2 gap-1 rounded-full border border-white/10 bg-white/[0.04] p-1">
               <button
                 type="button"
-                onClick={() => { setChosenPath('new'); switchAuthMode('signup'); setScreen('auth'); }}
+                onClick={() => switchAuthMode('signup')}
                 className={`h-10 rounded-full text-xs font-extrabold transition-all ${
                   isSignupTab
                     ? 'bg-[#18B84A] text-white shadow-md shadow-[#18B84A]/30'
@@ -544,12 +543,11 @@ export function AuthGate({
                 onClick={() => {
                   logButtonAction('Bienvenida: Déjà inscrit -> Email/Password');
                   void unlockAudio();
-                  setChosenPath('old');
                   switchAuthMode('signin');
                   setScreen('auth');
                 }}
                 className={`h-10 rounded-full text-xs font-extrabold transition-all ${
-                  chosenPath === 'old'
+                  !isSignupTab
                     ? 'bg-[#18B84A] text-white shadow-md shadow-[#18B84A]/30'
                     : 'text-neutral-300'
                 }`}
@@ -558,12 +556,6 @@ export function AuthGate({
               </button>
             </div>
 
-            {chosenPath === null && (
-              <p className="mt-3.5 text-center text-sm font-bold text-neutral-200">
-                {isFr ? 'Tu es nouveau ou tu as déjà un compte ?' : '¿Eres nuevo o ya tienes cuenta?'}
-              </p>
-            )}
-            {chosenPath === 'new' && (<>
             {/* Primary Google Button */}
             <button
               type="button"
@@ -598,17 +590,6 @@ export function AuthGate({
               </span>
             </button>
 
-            </>)}
-            {chosenPath === 'old' && (<>
-              <button type="button" disabled={loadingTarget !== null} onClick={() => { switchAuthMode('signin'); setScreen('auth'); }} className="mt-3.5 flex h-[50px] w-full items-center justify-center gap-2.5 rounded-full bg-white px-4 text-[15px] font-extrabold text-neutral-950 shadow-lg active:scale-[0.98] disabled:opacity-60">
-                <Mail className="h-4 w-4" /><span>{isFr ? 'Entrer avec e-mail et mot de passe' : 'Entrar con correo y contraseña'}</span>
-              </button>
-              <p className="mt-2 text-center text-[12px] font-medium text-neutral-400">{isFr ? 'On te enverra un code de confirmation par e-mail.' : 'Te enviaremos un código de confirmación por correo.'}</p>
-              <button type="button" onClick={() => { switchAuthMode('forgot'); setRecoveryMethod('phone'); setScreen('auth'); }} className="mt-2.5 flex h-[48px] w-full items-center justify-center rounded-full border border-white/15 bg-black/80 px-4 text-[14px] font-extrabold text-white active:scale-[0.98]">
-                {isFr ? "Je ne peux pas utiliser mon e-mail" : 'No puedo usar mi correo'}
-              </button>
-              <p className="mt-2 text-center text-[12px] font-medium text-neutral-400">{isFr ? 'Dans ce cas, confirme avec ton numéro de téléphone.' : 'En ese caso, confirma con tu número de teléfono.'}</p>
-            </>)}
             {/* Quick Test Passenger & Driver Row (dev only, hidden in published builds) */}
             {import.meta.env.DEV && (
               <div className="mt-3 grid grid-cols-2 gap-2 border-t border-white/10 pt-3">
@@ -704,7 +685,7 @@ export function AuthGate({
             type="button"
             onClick={() => {
               logButtonAction('Volver a bienvenida');
-              setChosenPath(null); setScreen('welcome');
+              setScreen('welcome');
             }}
             aria-label={t.backBtn}
             className="flex h-11 w-11 items-center justify-center rounded-full border border-white/12 bg-white/[0.06] text-white backdrop-blur-sm active:scale-95"
@@ -746,7 +727,7 @@ export function AuthGate({
         </div>
 
         {/* Connexion / Inscription Switcher */}
-        {false && (
+        {authMode !== 'forgot' && (
           <div className="mt-4 grid grid-cols-2 gap-1.5 rounded-2xl border border-white/10 bg-white/[0.05] p-1">
             <button
               type="button"
