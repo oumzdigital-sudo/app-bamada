@@ -564,7 +564,7 @@ export function AuthGate({
               onClick={() => void handleRoleClick(selectedRole)}
               className="mt-3.5 flex h-[50px] w-full items-center justify-center gap-2.5 rounded-full bg-white px-4 text-[15px] font-extrabold text-neutral-950 shadow-lg transition-transform active:scale-[0.98] disabled:opacity-60"
             >
-              {loadingTarget === selectedRole ? (
+              {loadingTarget !== null && loadingTarget === selectedRole ? (
                 <Loader2 className="h-5 w-5 animate-spin text-[#00A651]" />
               ) : (
                 <GoogleMarkIcon />
@@ -728,7 +728,7 @@ export function AuthGate({
         </div>
 
         {/* Connexion / Inscription Switcher */}
-        {authMode === 'signup' && (
+        {false && (
           <div className="mt-4 grid grid-cols-2 gap-1.5 rounded-2xl border border-white/10 bg-white/[0.05] p-1">
             <button
               type="button"
@@ -1339,7 +1339,7 @@ export function AuthGate({
               onClick={() => void handleRoleClick(selectedRole)}
               className="flex h-[50px] w-full items-center justify-center gap-2.5 rounded-full bg-white text-sm font-extrabold text-neutral-950 shadow-lg transition-transform disabled:opacity-60 active:scale-[0.98]"
             >
-              {loadingTarget === selectedRole ? (
+              {loadingTarget !== null && loadingTarget === selectedRole ? (
                 <Loader2 className="h-5 w-5 animate-spin text-[#00A651]" />
               ) : (
                 <>
