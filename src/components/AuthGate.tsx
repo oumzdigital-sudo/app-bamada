@@ -727,7 +727,7 @@ export function AuthGate({
         </div>
 
         {/* Connexion / Inscription Switcher */}
-        {authMode !== 'forgot' && (
+        {authMode === 'signup' && (
           <div className="mt-4 grid grid-cols-2 gap-1.5 rounded-2xl border border-white/10 bg-white/[0.05] p-1">
             <button
               type="button"
@@ -886,41 +886,7 @@ export function AuthGate({
         {/* Email / Password Forms */}
         {authMode === 'forgot' ? (
           <div className="mt-4 space-y-3 rounded-[28px] border border-white/12 bg-black/45 p-4 shadow-2xl backdrop-blur-xl">
-            <div className="grid grid-cols-2 gap-1.5 rounded-2xl border border-white/10 bg-white/[0.05] p-1">
-              <button
-                type="button"
-                onClick={() => {
-                  setRecoveryMethod('email');
-                  setLocalError(null);
-                  setOtpSent(false);
-                  onClearMessages?.();
-                }}
-                className={`h-10 rounded-xl text-xs font-extrabold transition-all ${
-                  recoveryMethod === 'email'
-                    ? 'bg-white text-neutral-950 shadow-sm'
-                    : 'text-neutral-300'
-                }`}
-              >
-                {isFr ? 'Par e-mail' : 'Por correo'}
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setRecoveryMethod('phone');
-                  setLocalError(null);
-                  setResetSent(false);
-                  onClearMessages?.();
-                }}
-                className={`h-10 rounded-xl text-xs font-extrabold transition-all ${
-                  recoveryMethod === 'phone'
-                    ? 'bg-[#18B84A] text-white shadow-sm'
-                    : 'text-neutral-300'
-                }`}
-              >
-                {isFr ? 'Par téléphone (SMS)' : 'Por teléfono (SMS)'}
-              </button>
-            </div>
-
+            <p className="text-sm font-bold text-neutral-200">{recoveryMethod === 'email' ? (isFr ? 'Récupérer avec ton e-mail' : 'Recuperar con tu correo') : (isFr ? 'Vérifier avec ton numéro' : 'Verificar con tu número')}</p>
             {recoveryMethod === 'email' ? (
               <form onSubmit={(e) => void handleForgotSubmit(e)} className="space-y-3">
                 <div>
@@ -983,6 +949,7 @@ export function AuthGate({
                     </>
                   )}
                 </button>
+              <button type="button" onClick={() => { setRecoveryMethod('phone'); setLocalError(null); setResetSent(false); onClearMessages?.(); }} className="w-full pt-1 text-center text-xs font-extrabold text-[#34D399] hover:underline">{isFr ? "Je n'ai pas accès à cet e-mail" : 'No tengo acceso a este correo'}</button>
               </form>
             ) : !otpSent ? (
               <form onSubmit={(e) => void handlePhoneRecoverySend(e)} className="space-y-3">
