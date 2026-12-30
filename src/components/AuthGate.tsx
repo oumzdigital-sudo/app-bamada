@@ -2,6 +2,7 @@ import {
   AlertTriangle,
   ArrowLeft,
   ArrowRight,
+  Bike,
   Camera,
   Car,
   Check,
@@ -1729,12 +1730,12 @@ export function PassengerRegistration({
   return (
     <form
       onSubmit={(e) => void handleSubmit(e)}
-      className="pb-safe flex h-full w-full flex-col justify-between overflow-y-auto bg-white px-5 pb-8 pt-[max(1.5rem,env(safe-area-inset-top))]"
+      className="pb-safe flex h-full w-full flex-col justify-between overflow-y-auto bg-[#06251A] px-5 pb-8 pt-[max(1.5rem,env(safe-area-inset-top))]"
     >
       <div className="space-y-4">
         <div className="flex items-center justify-between">
           <div>
-            <h2 className="text-2xl font-extrabold text-neutral-950">
+            <h2 className="text-2xl font-extrabold text-white">
               {t.passengerRegTitle}
             </h2>
             <p className="mt-1 text-sm text-neutral-600">
@@ -1755,7 +1756,7 @@ export function PassengerRegistration({
 
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <label className="block text-sm font-bold text-neutral-900">
+            <label className="block text-sm font-bold text-white">
               {t.firstNameLabel}
             </label>
             <input
@@ -1764,11 +1765,11 @@ export function PassengerRegistration({
               value={firstName}
               onChange={(e) => setFirstName(e.target.value)}
               maxLength={40}
-              className="mt-1 h-12 w-full rounded-2xl border-2 border-neutral-200 px-3.5 text-base font-semibold text-neutral-950 focus:border-[#00A651] focus:outline-none"
+              className="mt-1 h-12 w-full rounded-2xl border-2 border-white/15 bg-white/[0.06] px-3.5 text-base font-semibold text-white focus:border-[#00A651] focus:outline-none"
             />
           </div>
           <div>
-            <label className="block text-sm font-bold text-neutral-900">
+            <label className="block text-sm font-bold text-white">
               {t.lastNameLabel}
             </label>
             <input
@@ -1777,13 +1778,13 @@ export function PassengerRegistration({
               value={lastName}
               onChange={(e) => setLastName(e.target.value)}
               maxLength={50}
-              className="mt-1 h-12 w-full rounded-2xl border-2 border-neutral-200 px-3.5 text-base font-semibold text-neutral-950 focus:border-[#00A651] focus:outline-none"
+              className="mt-1 h-12 w-full rounded-2xl border-2 border-white/15 bg-white/[0.06] px-3.5 text-base font-semibold text-white focus:border-[#00A651] focus:outline-none"
             />
           </div>
         </div>
 
         <div>
-          <label className="block text-sm font-bold text-neutral-900">
+          <label className="block text-sm font-bold text-white">
             {t.phoneLabel}
           </label>
           <div className="mt-1 flex gap-2">
@@ -1791,7 +1792,7 @@ export function PassengerRegistration({
               value={countryCode}
               onChange={(e) => setCountryCode(e.target.value as CountryCode)}
               aria-label={t.phoneLabel}
-              className="h-12 rounded-2xl border-2 border-neutral-200 bg-neutral-50 px-2.5 text-sm font-extrabold text-neutral-950 focus:border-[#00A651] focus:outline-none"
+              className="h-12 rounded-2xl border-2 border-white/15 bg-white/[0.06] bg-neutral-50 px-2.5 text-sm font-extrabold text-white focus:border-[#00A651] focus:outline-none"
             >
               <option value="+34">+34 ES</option>
               <option value="+223">+223 ML</option>
@@ -1814,7 +1815,7 @@ export function PassengerRegistration({
               }}
               maxLength={20}
               placeholder={config.phonePlaceholder}
-              className="h-12 flex-1 rounded-2xl border-2 border-neutral-200 px-3.5 text-base font-semibold tabular-nums text-neutral-950 focus:border-[#00A651] focus:outline-none"
+              className="h-12 flex-1 rounded-2xl border-2 border-white/15 bg-white/[0.06] px-3.5 text-base font-semibold tabular-nums text-white focus:border-[#00A651] focus:outline-none"
             />
           </div>
           <FieldFeedback
@@ -1831,7 +1832,7 @@ export function PassengerRegistration({
 
         {!skipPasswordField && (
           <div>
-            <label className="block text-sm font-bold text-neutral-900">
+            <label className="block text-sm font-bold text-white">
               {t.passwordLabel}
             </label>
             <input
@@ -1841,7 +1842,7 @@ export function PassengerRegistration({
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••"
-              className="mt-1 h-12 w-full rounded-2xl border-2 border-neutral-200 px-3.5 text-base font-semibold text-neutral-950 focus:border-[#00A651] focus:outline-none"
+              className="mt-1 h-12 w-full rounded-2xl border-2 border-white/15 bg-white/[0.06] px-3.5 text-base font-semibold text-white focus:border-[#00A651] focus:outline-none"
             />
           </div>
         )}
@@ -1863,7 +1864,7 @@ export function PassengerRegistration({
         />
 
         <div>
-          <label className="block text-sm font-bold text-neutral-900">
+          <label className="block text-sm font-bold text-white">
             {t.preferredPaymentLabel}
           </label>
           <div className="mt-1.5 grid grid-cols-2 gap-2">
@@ -1880,7 +1881,7 @@ export function PassengerRegistration({
                   className={`flex h-12 items-center justify-center gap-1.5 rounded-xl border-2 px-3 text-sm font-extrabold ${
                     selected
                       ? 'border-[#00A651] bg-[#00A651] text-white'
-                      : 'border-neutral-200 bg-white text-neutral-900'
+                      : 'border-white/15 bg-white/[0.06] text-white'
                   }`}
                 >
                   {selected && <Check className="h-4 w-4 shrink-0" />}
@@ -2189,12 +2190,12 @@ export function DriverRegistrationWizard({
   return (
     <form
       onSubmit={(e) => void handleFinish(e)}
-      className="pb-safe flex h-full w-full flex-col justify-between overflow-y-auto bg-white px-5 pb-8 pt-[max(1.5rem,env(safe-area-inset-top))]"
+      className="pb-safe flex h-full w-full flex-col justify-between overflow-y-auto bg-[#06251A] px-5 pb-8 pt-[max(1.5rem,env(safe-area-inset-top))]"
     >
       <div>
         <div className="flex items-center justify-between">
           <div>
-            <h2 className="text-2xl font-extrabold text-neutral-950">
+            <h2 className="text-2xl font-extrabold text-white">
               {t.driverRegTitle}
             </h2>
             <p className="text-sm font-bold text-[#00A651]">
@@ -2234,7 +2235,7 @@ export function DriverRegistrationWizard({
           <div className="mt-5 space-y-3.5">
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-sm font-bold text-neutral-900">
+                <label className="block text-sm font-bold text-white">
                   {t.firstNameLabel}
                 </label>
                 <input
@@ -2242,11 +2243,11 @@ export function DriverRegistrationWizard({
                   value={firstName}
                   onChange={(e) => setFirstName(e.target.value)}
                   maxLength={40}
-                  className="mt-1 h-12 w-full rounded-2xl border-2 border-neutral-200 px-3.5 text-base font-semibold text-neutral-950 focus:border-[#00A651] focus:outline-none"
+                  className="mt-1 h-12 w-full rounded-2xl border-2 border-white/15 bg-white/[0.06] px-3.5 text-base font-semibold text-white focus:border-[#00A651] focus:outline-none"
                 />
               </div>
               <div>
-                <label className="block text-sm font-bold text-neutral-900">
+                <label className="block text-sm font-bold text-white">
                   {t.lastNameLabel}
                 </label>
                 <input
@@ -2254,13 +2255,13 @@ export function DriverRegistrationWizard({
                   value={lastName}
                   onChange={(e) => setLastName(e.target.value)}
                   maxLength={50}
-                  className="mt-1 h-12 w-full rounded-2xl border-2 border-neutral-200 px-3.5 text-base font-semibold text-neutral-950 focus:border-[#00A651] focus:outline-none"
+                  className="mt-1 h-12 w-full rounded-2xl border-2 border-white/15 bg-white/[0.06] px-3.5 text-base font-semibold text-white focus:border-[#00A651] focus:outline-none"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-sm font-bold text-neutral-900">
+              <label className="block text-sm font-bold text-white">
                 {t.phoneLabel}
               </label>
               <div className="mt-1 flex gap-2">
@@ -2268,7 +2269,7 @@ export function DriverRegistrationWizard({
                   value={countryCode}
                   onChange={(e) => setCountryCode(e.target.value as CountryCode)}
                   aria-label={t.phoneLabel}
-                  className="h-12 rounded-2xl border-2 border-neutral-200 bg-neutral-50 px-2.5 text-sm font-extrabold text-neutral-950 focus:border-[#00A651] focus:outline-none"
+                  className="h-12 rounded-2xl border-2 border-white/15 bg-white/[0.06] bg-neutral-50 px-2.5 text-sm font-extrabold text-white focus:border-[#00A651] focus:outline-none"
                 >
                   <option value="+34">+34 ES</option>
                   <option value="+223">+223 ML</option>
@@ -2290,7 +2291,7 @@ export function DriverRegistrationWizard({
                   }}
                   maxLength={20}
                   placeholder={config.phonePlaceholder}
-                  className="h-12 flex-1 rounded-2xl border-2 border-neutral-200 px-3.5 text-base font-semibold tabular-nums text-neutral-950 focus:border-[#00A651] focus:outline-none"
+                  className="h-12 flex-1 rounded-2xl border-2 border-white/15 bg-white/[0.06] px-3.5 text-base font-semibold tabular-nums text-white focus:border-[#00A651] focus:outline-none"
                 />
               </div>
               <FieldFeedback
@@ -2307,7 +2308,7 @@ export function DriverRegistrationWizard({
 
             {!skipPasswordField && (
               <div>
-                <label className="block text-sm font-bold text-neutral-900">
+                <label className="block text-sm font-bold text-white">
                   {t.passwordLabel}
                 </label>
                 <input
@@ -2315,7 +2316,7 @@ export function DriverRegistrationWizard({
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••"
-                  className="mt-1 h-12 w-full rounded-2xl border-2 border-neutral-200 px-3.5 text-base font-semibold text-neutral-950 focus:border-[#00A651] focus:outline-none"
+                  className="mt-1 h-12 w-full rounded-2xl border-2 border-white/15 bg-white/[0.06] px-3.5 text-base font-semibold text-white focus:border-[#00A651] focus:outline-none"
                 />
               </div>
             )}
@@ -2335,7 +2336,7 @@ export function DriverRegistrationWizard({
         {step === 2 && (
           <div className="mt-5 space-y-3.5">
             <div>
-              <label className="block text-sm font-bold text-neutral-900">
+              <label className="block text-sm font-bold text-white">
                 {t.vehicleTypeLabel}
               </label>
               <div className="mt-1.5 grid grid-cols-3 gap-2">
@@ -2351,16 +2352,12 @@ export function DriverRegistrationWizard({
                       }}
                       className={`flex flex-col items-center rounded-2xl border-2 p-2 ${
                         selected
-                          ? 'border-[#00A651] bg-emerald-50'
-                          : 'border-neutral-200 bg-white'
+                          ? 'border-[#00A651] bg-emerald-500/20'
+                          : 'border-white/15 bg-white/[0.06]'
                       }`}
                     >
-                      <img
-                        src={v.image}
-                        alt={v.label}
-                        className="h-10 w-full object-contain mix-blend-multiply"
-                      />
-                      <span className="mt-1 text-sm font-extrabold text-neutral-950">
+                      {v.id === 'moto' ? <Bike className="h-10 w-10 text-[#6EE7B7]" /> : <Car className="h-10 w-10 text-[#6EE7B7]" />}
+                      <span className="mt-1 text-sm font-extrabold text-white">
                         {v.label}
                       </span>
                     </button>
@@ -2371,7 +2368,7 @@ export function DriverRegistrationWizard({
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-sm font-bold text-neutral-900">
+                <label className="block text-sm font-bold text-white">
                   {t.brandLabel}
                 </label>
                 <input
@@ -2379,11 +2376,11 @@ export function DriverRegistrationWizard({
                   value={vehicleBrand}
                   onChange={(e) => setVehicleBrand(e.target.value)}
                   maxLength={40}
-                  className="mt-1 h-12 w-full rounded-2xl border-2 border-neutral-200 px-3.5 text-base font-semibold text-neutral-950 focus:border-[#00A651] focus:outline-none"
+                  className="mt-1 h-12 w-full rounded-2xl border-2 border-white/15 bg-white/[0.06] px-3.5 text-base font-semibold text-white focus:border-[#00A651] focus:outline-none"
                 />
               </div>
               <div>
-                <label className="block text-sm font-bold text-neutral-900">
+                <label className="block text-sm font-bold text-white">
                   {t.modelLabel}
                 </label>
                 <input
@@ -2391,14 +2388,14 @@ export function DriverRegistrationWizard({
                   value={vehicleModel}
                   onChange={(e) => setVehicleModel(e.target.value)}
                   maxLength={50}
-                  className="mt-1 h-12 w-full rounded-2xl border-2 border-neutral-200 px-3.5 text-base font-semibold text-neutral-950 focus:border-[#00A651] focus:outline-none"
+                  className="mt-1 h-12 w-full rounded-2xl border-2 border-white/15 bg-white/[0.06] px-3.5 text-base font-semibold text-white focus:border-[#00A651] focus:outline-none"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-sm font-bold text-neutral-900">
+                <label className="block text-sm font-bold text-white">
                   {t.colorLabel}
                 </label>
                 <input
@@ -2406,11 +2403,11 @@ export function DriverRegistrationWizard({
                   value={vehicleColor}
                   onChange={(e) => setVehicleColor(e.target.value)}
                   maxLength={30}
-                  className="mt-1 h-12 w-full rounded-2xl border-2 border-neutral-200 px-3.5 text-base font-semibold text-neutral-950 focus:border-[#00A651] focus:outline-none"
+                  className="mt-1 h-12 w-full rounded-2xl border-2 border-white/15 bg-white/[0.06] px-3.5 text-base font-semibold text-white focus:border-[#00A651] focus:outline-none"
                 />
               </div>
               <div>
-                <label className="block text-sm font-bold text-neutral-900">
+                <label className="block text-sm font-bold text-white">
                   {t.yearLabel}
                 </label>
                 <input
@@ -2418,13 +2415,13 @@ export function DriverRegistrationWizard({
                   value={vehicleYear}
                   onChange={(e) => setVehicleYear(e.target.value)}
                   maxLength={6}
-                  className="mt-1 h-12 w-full rounded-2xl border-2 border-neutral-200 px-3.5 text-base font-semibold tabular-nums text-neutral-950 focus:border-[#00A651] focus:outline-none"
+                  className="mt-1 h-12 w-full rounded-2xl border-2 border-white/15 bg-white/[0.06] px-3.5 text-base font-semibold tabular-nums text-white focus:border-[#00A651] focus:outline-none"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-sm font-bold text-neutral-900">
+              <label className="block text-sm font-bold text-white">
                 {t.plateLabel}
               </label>
               <input
@@ -2433,12 +2430,12 @@ export function DriverRegistrationWizard({
                 onChange={(e) => setVehiclePlate(e.target.value.toUpperCase())}
                 maxLength={20}
                 placeholder={config.defaultPlatePlaceholder}
-                className="mt-1 h-12 w-full rounded-2xl border-2 border-neutral-200 px-3.5 font-mono text-base font-bold uppercase text-neutral-950 focus:border-[#00A651] focus:outline-none"
+                className="mt-1 h-12 w-full rounded-2xl border-2 border-white/15 bg-white/[0.06] px-3.5 font-mono text-base font-bold uppercase text-white focus:border-[#00A651] focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="block text-sm font-bold text-neutral-900">
+              <label className="block text-sm font-bold text-white">
                 {mode === 'espana' ? t.paymentPhoneLabel : 'Numéro Orange Money (obligatoire)'}
               </label>
               <input
@@ -2457,7 +2454,7 @@ export function DriverRegistrationWizard({
                 }}
                 maxLength={24}
                 placeholder={config.paymentPhonePlaceholder}
-                className="mt-1 h-12 w-full rounded-2xl border-2 border-[#FF6600]/40 bg-orange-50/40 px-3.5 text-base font-semibold tabular-nums text-neutral-950 focus:border-[#FF6600] focus:outline-none"
+                className="mt-1 h-12 w-full rounded-2xl border-2 border-[#FF6600]/40 bg-orange-50/40 px-3.5 text-base font-semibold tabular-nums text-white focus:border-[#FF6600] focus:outline-none"
               />
               <FieldFeedback
                 result={payPhoneCheck}
@@ -2488,7 +2485,7 @@ export function DriverRegistrationWizard({
               <>
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-sm font-bold text-neutral-900">
+                    <label className="block text-sm font-bold text-white">
                       {t.islandLabel}
                     </label>
                     <select
@@ -2498,7 +2495,7 @@ export function DriverRegistrationWizard({
                         setIsland(next);
                         setMunicipality(getCanaryIslandConfig(next).defaultMunicipality);
                       }}
-                      className="mt-1 h-12 w-full rounded-2xl border-2 border-neutral-200 bg-white px-3 text-sm font-bold text-neutral-950 focus:border-[#00A651] focus:outline-none"
+                      className="mt-1 h-12 w-full rounded-2xl border-2 border-white/15 bg-white/[0.06] px-3 text-sm font-bold text-white focus:border-[#00A651] focus:outline-none"
                     >
                       {CANARY_ISLANDS.map((isl) => (
                         <option key={isl} value={isl}>
@@ -2508,7 +2505,7 @@ export function DriverRegistrationWizard({
                     </select>
                   </div>
                   <div>
-                    <label className="block text-sm font-bold text-neutral-900">
+                    <label className="block text-sm font-bold text-white">
                       {t.municipalityLabel}
                     </label>
                     <input
@@ -2517,7 +2514,7 @@ export function DriverRegistrationWizard({
                       value={municipality}
                       onChange={(e) => setMunicipality(e.target.value)}
                       maxLength={60}
-                      className="mt-1 h-12 w-full rounded-2xl border-2 border-neutral-200 px-3 text-sm font-semibold text-neutral-950 focus:border-[#00A651] focus:outline-none"
+                      className="mt-1 h-12 w-full rounded-2xl border-2 border-white/15 bg-white/[0.06] px-3 text-sm font-semibold text-white focus:border-[#00A651] focus:outline-none"
                     />
                     <datalist id="reg-canary-municipalities">
                       {getCanaryIslandConfig(island).municipalities.map((m) => (
@@ -2528,7 +2525,7 @@ export function DriverRegistrationWizard({
                 </div>
 
                 <div>
-                  <label className="block text-sm font-bold text-neutral-900">
+                  <label className="block text-sm font-bold text-white">
                     {t.ibanLabel}
                   </label>
                   <input
@@ -2537,14 +2534,14 @@ export function DriverRegistrationWizard({
                     onChange={(e) => setIban(e.target.value.toUpperCase())}
                     maxLength={34}
                     placeholder={t.ibanPlaceholder}
-                    className="mt-1 h-12 w-full rounded-2xl border-2 border-neutral-200 px-3.5 font-mono text-sm font-bold uppercase text-neutral-950 focus:border-[#00A651] focus:outline-none"
+                    className="mt-1 h-12 w-full rounded-2xl border-2 border-white/15 bg-white/[0.06] px-3.5 font-mono text-sm font-bold uppercase text-white focus:border-[#00A651] focus:outline-none"
                   />
                 </div>
               </>
             )}
 
             <div>
-              <label className="block text-sm font-bold text-neutral-900">
+              <label className="block text-sm font-bold text-white">
                 {t.companyLabel}
               </label>
               <input
@@ -2553,12 +2550,12 @@ export function DriverRegistrationWizard({
                 onChange={(e) => setCompany(e.target.value)}
                 maxLength={60}
                 placeholder={t.companyPlaceholder}
-                className="mt-1 h-12 w-full rounded-2xl border-2 border-neutral-200 px-3.5 text-base font-semibold text-neutral-950 focus:border-[#00A651] focus:outline-none"
+                className="mt-1 h-12 w-full rounded-2xl border-2 border-white/15 bg-white/[0.06] px-3.5 text-base font-semibold text-white focus:border-[#00A651] focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="block text-sm font-bold text-neutral-900">
+              <label className="block text-sm font-bold text-white">
                 {t.licenseNumberLabel}
               </label>
               <input
@@ -2567,7 +2564,7 @@ export function DriverRegistrationWizard({
                 onChange={(e) => setLicenseNumber(e.target.value.toUpperCase())}
                 maxLength={40}
                 placeholder={config.defaultLicensePlaceholder}
-                className="mt-1 h-12 w-full rounded-2xl border-2 border-neutral-200 px-3.5 font-mono text-base font-bold uppercase text-neutral-950 focus:border-[#00A651] focus:outline-none"
+                className="mt-1 h-12 w-full rounded-2xl border-2 border-white/15 bg-white/[0.06] px-3.5 font-mono text-base font-bold uppercase text-white focus:border-[#00A651] focus:outline-none"
               />
             </div>
 
@@ -2674,7 +2671,7 @@ export function DriverVerificationPending({
         <div className="mx-auto mt-14 flex h-24 w-24 items-center justify-center rounded-full bg-amber-100 text-amber-600">
           <Clock className="h-12 w-12" />
         </div>
-        <h2 className="mt-6 text-3xl font-extrabold text-neutral-950">
+        <h2 className="mt-6 text-3xl font-extrabold text-white">
           {t.waitingVerifyTitle}
         </h2>
         <div className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-3.5 py-1.5 font-mono text-xs font-extrabold text-amber-900 ring-1 ring-amber-300">
@@ -2699,7 +2696,7 @@ export function DriverVerificationPending({
                 setApproving(false);
               }
             }}
-            className="flex h-[60px] w-full items-center justify-center gap-2 rounded-2xl bg-[#FCD116] px-4 text-base font-extrabold text-neutral-950 shadow-lg active:scale-[0.98]"
+            className="flex h-[60px] w-full items-center justify-center gap-2 rounded-2xl bg-[#FCD116] px-4 text-base font-extrabold text-white shadow-lg active:scale-[0.98]"
           >
             {approving ? (
               <Loader2 className="h-5 w-5 animate-spin" />
@@ -2753,7 +2750,7 @@ export function RoleMismatchPrompt({
   return (
     <div className="pb-safe flex h-full w-full flex-col justify-between overflow-y-auto bg-neutral-950 px-6 pb-8 pt-12 text-white">
       <div>
-        <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#FCD116] text-neutral-950">
+        <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#FCD116] text-white">
           {requestedRole === 'driver' ? (
             <Car className="h-9 w-9" />
           ) : (
@@ -2799,7 +2796,7 @@ export function RoleMismatchPrompt({
             logButtonAction(`Entrar en cuenta existente: ${existingRole}`);
             onContinueExisting();
           }}
-          className="flex h-14 w-full items-center justify-center rounded-2xl bg-white px-4 text-base font-extrabold text-neutral-950 active:scale-[0.98]"
+          className="flex h-14 w-full items-center justify-center rounded-2xl bg-white px-4 text-base font-extrabold text-white active:scale-[0.98]"
         >
           {t.roleConflictContinueBtn} ({existingLabel})
         </button>
@@ -2860,12 +2857,12 @@ export function EmailVerificationPending({
       </div>
 
       <div className="mx-auto w-full max-w-md">
-        <div className="mx-auto mt-8 flex h-20 w-20 items-center justify-center rounded-3xl border border-emerald-400/30 bg-emerald-500/15 text-[#34D399]">
+        <div className="mx-auto mt-8 flex h-20 w-20 items-center justify-center rounded-3xl border border-emerald-400/30 bg-emerald-500/200/15 text-[#34D399]">
           <Mail className="h-10 w-10" />
         </div>
 
         {phoneAlreadyVerified && (
-          <div className="mx-auto mt-4 inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-500/15 px-3 py-1 text-xs font-extrabold text-[#6EE7B7]">
+          <div className="mx-auto mt-4 inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-500/200/15 px-3 py-1 text-xs font-extrabold text-[#6EE7B7]">
             <CheckCircle2 className="h-3.5 w-3.5" />
             <span>
               {isFr ? 'Numéro vérifié — profil enregistré' : 'Número verificado — perfil guardado'}
@@ -3060,16 +3057,16 @@ export function ResetPasswordScreen({
       <div>
         <div className="flex items-center gap-2">
           <BrandPinMark size="sm" />
-          <span className="text-lg font-extrabold tracking-tight text-neutral-950">
+          <span className="text-lg font-extrabold tracking-tight text-white">
             Bamada
           </span>
         </div>
 
         <div className="mt-10 text-center">
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-50 text-[#00A651]">
+          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-500/20 text-[#00A651]">
             <KeyRound className="h-8 w-8" />
           </div>
-          <h1 className="mt-4 text-2xl font-extrabold text-neutral-950">
+          <h1 className="mt-4 text-2xl font-extrabold text-white">
             {isFr ? 'Nouveau mot de passe' : 'Nueva contraseña'}
           </h1>
           {targetEmail && !done && (
@@ -3087,7 +3084,7 @@ export function ResetPasswordScreen({
             </p>
           </div>
         ) : done ? (
-          <div className="mt-8 rounded-2xl border border-emerald-200 bg-emerald-50 p-5 text-center text-[#008A43]">
+          <div className="mt-8 rounded-2xl border border-emerald-200 bg-emerald-500/20 p-5 text-center text-[#008A43]">
             <Check className="mx-auto h-10 w-10" />
             <p className="mt-2 text-base font-extrabold">
               {isFr
@@ -3118,7 +3115,7 @@ export function ResetPasswordScreen({
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
                   placeholder={isFr ? 'Minimum 6 caractères' : 'Mínimo 6 caracteres'}
-                  className="h-12 w-full rounded-2xl border-2 border-neutral-200 bg-white pl-3.5 pr-11 text-sm font-semibold text-neutral-950 focus:border-[#00A651] focus:outline-none"
+                  className="h-12 w-full rounded-2xl border-2 border-white/15 bg-white/[0.06] pl-3.5 pr-11 text-sm font-semibold text-white focus:border-[#00A651] focus:outline-none"
                 />
                 <button
                   type="button"
@@ -3141,7 +3138,7 @@ export function ResetPasswordScreen({
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 placeholder="••••••••"
-                className="mt-1 h-12 w-full rounded-2xl border-2 border-neutral-200 bg-white px-3.5 text-sm font-semibold text-neutral-950 focus:border-[#00A651] focus:outline-none"
+                className="mt-1 h-12 w-full rounded-2xl border-2 border-white/15 bg-white/[0.06] px-3.5 text-sm font-semibold text-white focus:border-[#00A651] focus:outline-none"
               />
             </div>
 
@@ -3169,7 +3166,7 @@ export function ResetPasswordScreen({
       <button
         type="button"
         onClick={onBackToLogin}
-        className="mt-6 flex h-12 w-full items-center justify-center rounded-2xl bg-neutral-100 text-sm font-extrabold text-neutral-900 active:scale-[0.98]"
+        className="mt-6 flex h-12 w-full items-center justify-center rounded-2xl bg-neutral-100 text-sm font-extrabold text-white active:scale-[0.98]"
       >
         {isFr ? 'Retour à la connexion' : 'Volver a iniciar sesión'}
       </button>
