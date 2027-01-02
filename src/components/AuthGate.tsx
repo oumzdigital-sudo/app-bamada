@@ -562,7 +562,7 @@ export function AuthGate({
             <button
               type="button"
               disabled={loadingTarget !== null}
-              onClick={() => void handleRoleClick(selectedRole)}
+              onClick={() => void handleRoleClick(selectedRole ?? 'passenger')}
               className="mt-3.5 flex h-[50px] w-full items-center justify-center gap-2.5 rounded-full bg-white px-4 text-[15px] font-extrabold text-neutral-950 shadow-lg transition-transform active:scale-[0.98] disabled:opacity-60"
             >
               {loadingTarget !== null && loadingTarget === selectedRole ? (
@@ -1337,7 +1337,7 @@ export function AuthGate({
             <button
               type="button"
               disabled={loadingTarget !== null}
-              onClick={() => void handleRoleClick(selectedRole)}
+              onClick={() => void handleRoleClick(selectedRole ?? 'passenger')}
               className="flex h-[50px] w-full items-center justify-center gap-2.5 rounded-full bg-white text-sm font-extrabold text-neutral-950 shadow-lg transition-transform disabled:opacity-60 active:scale-[0.98]"
             >
               {loadingTarget !== null && loadingTarget === selectedRole ? (
