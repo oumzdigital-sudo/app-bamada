@@ -1817,7 +1817,7 @@ function BamakoRideShell() {
       return;
     }
 
-    if (isMobileDevice() && !isInsideIframe() && !isEmbeddedInAppBrowser()) {
+    if (!isInsideIframe() && !isEmbeddedInAppBrowser()) {
       try {
         savePendingRedirectAuth(role, quickPreset);
         await signInWithRedirect(auth, googleProvider);
