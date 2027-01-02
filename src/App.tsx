@@ -1804,9 +1804,7 @@ function BamakoRideShell() {
     // If user is already signed in with Google (e.g. landed back on AuthGate), enter directly without a redundant mobile popup
     const prevUid = auth.currentUser?.uid ?? null;
     if (prevUid) {
-      savePendingRedirectAuth(role, quickPreset);
-      setAuthAttemptSeq((n) => n + 1);
-      return;
+      try { await signOut(auth); } catch {}
     }
 
     if (isEmbeddedInAppBrowser() && !isInsideIframe()) {
