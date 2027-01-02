@@ -41,6 +41,12 @@ export async function compressImageFile(
       img.src = src;
     });
 
+  if (/heic|heif/i.test(file.type) || /\.hei[cf]$/i.test(file.name)) {
+    const mod: any = await import(/* @vite-ignore */ 'https://esm.sh/heic2any@0.0.4');
+    const blob = await mod.default({ blob: file, toType: 'image/jpeg', quality: 0.8 });
+    const jpg = new File([Array.isArray(blob) ? blob[0] : blob], 'photo.jpg', { type: 'image/jpeg' });
+    return compressImageFile(jpg, maxWidth, quality);
+  }
   // Prefer Object URL first (fast & low memory), fall back to FileReader Data URL
   if (typeof URL !== 'undefined' && typeof URL.createObjectURL === 'function') {
     const objectUrl = URL.createObjectURL(file);
